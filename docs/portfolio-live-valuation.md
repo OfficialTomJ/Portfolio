@@ -1,8 +1,8 @@
 # Live portfolio valuation
 
-Public returns, the Bitcoin comparison and current allocation are repriced from the accepted release's spot holdings and USD cash. A shared Kraken WebSocket updates the visible page on market ticks; the public API obtains timestamped Kraken prices every 15-second client refresh as a fallback. Browser titles follow the repriced YTD return. Private balances, quantities, source records and custody details never enter the public API.
+The server reprices returns, the Bitcoin comparison and current allocation using Kraken quotes and the accepted release's spot and USD cash weights. The browser refreshes the percentage snapshot every 15 seconds and updates the title from the YTD return. Valuation inputs stay on the server. The visitor page and API expose rounded percentages and valuation status.
 
-The exact original ledger marks are prepared once per accepted release in `portfolio_public_valuation_bases`. This collection contains only the release ID, valuation date and public asset unit prices. Preparing a basis verifies the source workspace matches the published performance and allocation. It does not change the immutable release, its publication time or the private ledger.
+The original ledger marks are prepared once per accepted release in `portfolio_public_valuation_bases`. This server-side collection holds the release ID, valuation date and market marks. Preparing a basis verifies that the workspace matches the published performance and allocation.
 
 With an administrator connection supplied through the environment, run the preparation command first without `--apply` to verify it, then with `--apply` to store the basis:
 
@@ -16,4 +16,4 @@ Each calculation uses the original accepted endpoint and relative allocation, th
 
 This tracks market movement on the latest recorded holdings. Trades, deposits, withdrawals, financing and newly closed prop results require a new accepted holdings release. It does not connect a private exchange account or import new activity. Missing daily history between the release and the live endpoint is not invented. Social image generation continues to use the accepted release, avoiding a new permanent image for every tick.
 
-Rollback: redeploy the preceding application version. Existing releases and publication pointers are unchanged; the additive basis record may remain unused.
+To roll back a holdings release, restore the previous accepted release with its existing valuation basis. Keep the current percentage-only application in place so prices stay on the server.

@@ -66,9 +66,10 @@ test("public refreshes bypass caches, validate payloads and preserve the public 
   const signal = new AbortController().signal;
   const result = await fetchPortfolioSnapshot(signal, async (url, options) => {
     assert.equal(url, "/api/btc-portfolio"); assert.equal(options?.cache, "no-store"); assert.equal(options?.credentials, "omit"); assert.equal(options?.signal, signal);
-    return Response.json({ ...first.data, quantity: "PRIVATE_SENTINEL" }, { headers: { "X-Portfolio-Checked-At": first.checkedAt } });
+    return Response.json({ ...first.data, quantity: "PRIVATE_SENTINEL", valuation: { method: "market-prices", status: "live", holdingsAsOf: first.data.asOf, prices: { BTC: 12345 } } }, { headers: { "X-Portfolio-Checked-At": first.checkedAt } });
   });
   assert.equal(result.checkedAt, first.checkedAt); assert.ok(!JSON.stringify(result).includes("PRIVATE_SENTINEL"));
+  assert.deepEqual(result.data.valuation, { method: "market-prices", status: "live", holdingsAsOf: first.data.asOf });
   await assert.rejects(fetchPortfolioSnapshot(signal, async () => Response.json({ error: "Unavailable" }, { status: 503 })));
   await assert.rejects(fetchPortfolioSnapshot(signal, async () => Response.json({ ...first.data, points: [{ at: "invalid" }] })));
 });

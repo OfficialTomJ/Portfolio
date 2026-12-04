@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { replayPortfolio } from "./engine";
 import { makeMockLedger } from "./fixture";
-import { visitorPortfolio } from "./visitor-projection";
+import { portfolioDisplaySnapshot, visitorPortfolio } from "./visitor-projection";
 
 test("visitor reads strip legacy executions, historical exposure and custody details without changing returns", () => {
   const source = replayPortfolio(makeMockLedger()).publicData;
@@ -25,4 +25,13 @@ test("visitor reads strip legacy executions, historical exposure and custody det
   assert.deepEqual(output.editorialNotes, source.editorialNotes);
   assert(!JSON.stringify(output).includes("PRIVATE_"));
   assert.throws(() => visitorPortfolio({ ...source, allocation: [{ ...source.allocation[0], asset: "PRIVATE_WALLET_SENTINEL" }] }));
+});
+
+test("browser percentages do not expose the ledger's full calculation precision", () => {
+  const accepted = visitorPortfolio(replayPortfolio(makeMockLedger()).publicData);
+  const publicData = portfolioDisplaySnapshot(accepted);
+  assert.equal(publicData.asOf, accepted.asOf);
+  assert.equal(publicData.investedPct, Number(accepted.investedPct.toFixed(2)));
+  assert.ok(publicData.allocation.every(row => row.weight === Number(row.weight.toFixed(2))));
+  assert.ok(publicData.points.every(point => point.btcIndex === Number(point.btcIndex.toPrecision(5))));
 });

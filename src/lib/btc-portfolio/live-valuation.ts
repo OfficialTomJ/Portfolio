@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { publicSchema, type Ledger, type PublicPortfolio } from "./schema";
+import type { Ledger, PublicPortfolio } from "./schema";
 import { marketAssets, MARKET_STALE_MS, type MarketAsset, type MarketQuote } from "./market-prices";
 import { visitorPortfolio } from "./visitor-projection";
 
@@ -32,30 +32,28 @@ export function createValuationBasis(data: PublicPortfolio, ledger: Ledger): Val
 }
 
 /** Always reprice the supplied snapshot; repeated ticks never compound a price move twice. */
-export function revaluePortfolio(input: PublicPortfolio, quotes: Partial<Record<MarketAsset, MarketQuote>>, now = Date.now()): PublicPortfolio {
-  const data = visitorPortfolio(input), valuation = data.valuation;
-  if (!valuation) throw new Error("Missing live valuation basis.");
-  const requested = valuationAssets(data), prices: ValuationBasis["prices"] = {};
+export function revaluePortfolio(data: PublicPortfolio, basis: ValuationBasis, quotes: Partial<Record<MarketAsset, MarketQuote>>, now = Date.now()): PublicPortfolio {
+  if (basis.asOf !== data.asOf) throw new Error("Valuation basis does not match the accepted release.");
+  const requested = valuationAssets(data), ratios = new Map<MarketAsset, number>();
   const times: number[] = [];
   for (const asset of requested) {
-    const quote = quotes[asset], time = Date.parse(quote?.at ?? ""), base = valuation.prices[asset];
+    const quote = quotes[asset], time = Date.parse(quote?.at ?? ""), base = basis.prices[asset];
     if (!base || !quote || quote.asset !== asset || quote.currency !== "USD" || !Number.isFinite(quote.price) || quote.price <= 0 ||
       !Number.isFinite(time) || now - time > MARKET_STALE_MS || time > now + 60_000 || time < Date.parse(data.asOf)) throw new Error("Missing, stale or out-of-order valuation price.");
-    prices[asset] = quote.price; times.push(time);
+    ratios.set(asset, quote.price / base); times.push(time);
   }
-  const factor = (asset: string) => prices[asset as MarketAsset]! / valuation.prices[asset as MarketAsset]!;
+  const factor = (asset: string) => ratios.get(asset as MarketAsset)!;
   const values = data.allocation.map(row => row.weight * (row.type === "cash" ? 1 : factor(row.asset)));
   const growth = values.reduce((sum, value) => sum + value, 0) / 100;
   if (!Number.isFinite(growth) || growth <= 0) throw new Error("Invalid portfolio valuation.");
   const asOf = new Date(Math.min(...times)).toISOString(), last = data.points.at(-1)!;
   const allocation = data.allocation.map((row, i) => ({ ...row, weight: values[i] / growth }));
   const investedPct = allocation.filter(row => row.type !== "cash").reduce((sum, row) => sum + row.weight, 0);
-  // Replace the provisional endpoint, preserving every accepted historical point exactly.
-  const points = data.points.filter(point => point.at <= valuation.holdingsAsOf);
+  const points = [...data.points];
   const endpoint = { at: asOf, portfolioIndex: last.portfolioIndex * growth, btcIndex: last.btcIndex * factor("BTC"), weights: {} };
   if (points.at(-1)?.at === asOf) points[points.length - 1] = endpoint; else points.push(endpoint);
-  return publicSchema.parse({ ...data, asOf, points, allocation, investedPct, netPct: investedPct,
+  return visitorPortfolio({ ...data, asOf, points, allocation, investedPct, netPct: investedPct,
     cashPct: allocation.filter(row => row.type === "cash").reduce((sum, row) => sum + row.weight, 0),
-    valuation: { ...valuation, status: "live", prices },
+    valuation: { method: "market-prices", status: "live", holdingsAsOf: data.asOf },
   });
 }

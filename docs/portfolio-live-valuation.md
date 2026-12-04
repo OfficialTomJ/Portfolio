@@ -1,6 +1,6 @@
 # Live portfolio valuation
 
-The server reprices returns, the Bitcoin comparison and current allocation using Kraken quotes and the accepted release's spot and USD cash weights. The browser refreshes the percentage snapshot every 15 seconds and updates the title from the YTD return. Valuation inputs stay on the server. The visitor page and API expose rounded percentages and valuation status.
+The server reprices returns, the Bitcoin comparison and current allocation using Kraken quotes and the accepted release's spot and USD cash weights. The browser refreshes the percentage snapshot every 15 seconds and updates the title from the YTD return. Current allocation also displays live quotes from Kraken's public ticker. The portfolio API serves rounded percentages and valuation status. Execution prices and the release's valuation inputs stay private.
 
 The original ledger marks are prepared once per accepted release in `portfolio_public_valuation_bases`. This server-side collection holds the release ID, valuation date and market marks. Preparing a basis verifies that the workspace matches the published performance and allocation.
 
@@ -16,4 +16,4 @@ Each calculation uses the original accepted endpoint and relative allocation, th
 
 This tracks market movement on the latest recorded holdings. Trades, deposits, withdrawals, financing and newly closed prop results require a new accepted holdings release. It does not connect a private exchange account or import new activity. Missing daily history between the release and the live endpoint is not invented. Social image generation continues to use the accepted release, avoiding a new permanent image for every tick.
 
-To roll back a holdings release, restore the previous accepted release with its existing valuation basis. Keep the current percentage-only application in place so prices stay on the server.
+To roll back a holdings release, restore the previous accepted release with its existing valuation basis. Keep the current application version in place so private valuation inputs stay on the server.

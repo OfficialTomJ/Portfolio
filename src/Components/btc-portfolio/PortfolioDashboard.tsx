@@ -58,7 +58,7 @@ export default function PortfolioDashboard({ data, preview = false, freshness }:
     </section>
     <p className="!mt-3 text-center text-[10px] leading-5 text-zinc-500">{preview ? "Private preview · " : ""}Valued <time dateTime={data.asOf}>{date(data.asOf)} · {portfolioUpdateTime(data.asOf)}</time>{data.valuation && <> · Holdings recorded <time dateTime={data.valuation.holdingsAsOf}>{date(data.valuation.holdingsAsOf)}</time></>}</p>
     <div className="grid min-w-0 items-start gap-7 sm:gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-6">
-      <PortfolioAllocation data={data}/>
+      <PortfolioAllocation data={data} showMarketPrices={!preview}/>
       <PortfolioIdeas ideas={data.stories?.ideas ?? []} notes={data.editorialNotes ?? []}/>
     </div>
     <div className="flex flex-col justify-between gap-4 rounded-xl border border-white/[.08] p-5 sm:flex-row sm:items-center sm:p-6"><p className="text-base font-medium text-zinc-200">Get new ideas on Substack.</p><SubstackLink/></div>

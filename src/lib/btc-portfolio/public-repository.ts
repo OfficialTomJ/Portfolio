@@ -3,7 +3,7 @@ import { MongoClient } from "mongodb";
 import { getMongoClient } from "@/lib/mongodb";
 import { portfolioPublicEnabled } from "./mode";
 import { portfolioPublicDatabaseName } from "./mode-policy";
-import { visitorPortfolio } from "./visitor-projection";
+import { portfolioDisplaySnapshot, visitorPortfolio } from "./visitor-projection";
 import { createLivePortfolioReader } from "./live-reader";
 import { createMarketQuoteLoader } from "./market-rest";
 
@@ -38,7 +38,7 @@ async function loadPortfolioRelease() {
 export async function loadDatabasePortfolio() { return (await loadPortfolioRelease()).data; }
 
 /** Live prices revalue the accepted holdings without reading or modifying private source records. */
-export const loadLivePortfolio = createLivePortfolioReader({
+const readLivePortfolio = createLivePortfolioReader({
   readRelease: loadPortfolioRelease,
   readBasis: async id => {
     const { db } = publicPortfolioStorage();
@@ -47,3 +47,7 @@ export const loadLivePortfolio = createLivePortfolioReader({
   },
   quote: createMarketQuoteLoader(),
 });
+
+export async function loadLivePortfolio() {
+  return portfolioDisplaySnapshot(await readLivePortfolio());
+}

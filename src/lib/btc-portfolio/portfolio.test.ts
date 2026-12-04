@@ -61,6 +61,13 @@ test("missing/stale marks, negative inventory and duplicate source IDs reject th
   const negative = ledger(); negative.events.push(event("sell", 1, { quantity: "2" })); assert.throws(() => result(negative), /Insufficient/);
   const duplicate = ledger(); duplicate.events[0].sourceId = "same"; duplicate.events.push(event("deposit", 1, { sourceId: "same" })); assert.throws(() => result(duplicate), /Duplicate source/);
 });
+test("a fully sold asset needs a mark at the sale but no mark at later valuations", () => {
+  const d = ledger();
+  d.asOf = "2026-01-05T00:00:00.000Z";
+  d.marks.push({ asset: "HYPE", at: dates[1], price: "5" }, { asset: "HYPE", at: dates[0], price: "5" }, { asset: "BTC", at: d.asOf, price: "100" });
+  d.events.push(event("opening", 0, { asset: "HYPE" }), event("sell", 1, { asset: "HYPE", price: "5" }));
+  assert.deepEqual(result(d).summary.holdings.find(row => row.asset === "HYPE"), { asset: "HYPE", account: "margin", quantity: "0", value: "0" });
+});
 test("zero/negative equity and full withdrawal require explicit tracking segments", () => {
   const d = ledger(); d.events.push(event("withdrawal", 1)); assert.throws(() => result(d), /Full withdrawal/);
   const loss = ledger([100, 100, 50]); loss.events.push(event("margin-open", 1, { quantity: "5", positionId: "p" })); assert.throws(() => result(loss), /negative equity/);

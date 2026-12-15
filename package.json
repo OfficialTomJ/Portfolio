@@ -2,7 +2,7 @@
   "name": "portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Thomas Johnston's software engineering portfolio (code reference).",
+  "description": "Thomas Johnston's software engineering portfolio, live at thomas-johnston.com.",
   "engines": {
     "node": "24.x"
   },

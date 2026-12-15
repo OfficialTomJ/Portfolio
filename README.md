@@ -1,12 +1,16 @@
 # Portfolio
 
-Source for my software engineering portfolio: projects, experience, media and a small markdown blog.
+Source for my software engineering portfolio, live at **[thomas-johnston.com](https://www.thomas-johnston.com)**: projects, experience, media and a small markdown blog.
 
 Built with Next.js (App Router + a Pages Router blog route), React, TypeScript and Tailwind CSS.
+
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-This repository is a code reference. The live site is deployed from a separate project.
+## Deployment
+
+Deployed on Vercel. Every push to `main` goes to production at thomas-johnston.com, and pull requests get preview deployments.

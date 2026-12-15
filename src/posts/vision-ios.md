@@ -12,7 +12,7 @@ The app seamlessly integrates with Firebase for user authentication and storage.
 
 [Watch the Demo](https://youtube.com/shorts/VQtC1uc7Wio?feature=share)
 
-![VISION generating an album, and the album library](/vision-app.jpg)
+![VISION album library](/vision-albums.jpg)
 
 ![Apple Foundation Cohort 2](/Foundation-Cohort.jpg)
 

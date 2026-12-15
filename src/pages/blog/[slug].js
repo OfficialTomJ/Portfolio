@@ -57,7 +57,7 @@ const BlogPost = ({ frontmatter, content }) => {
           {frontmatter.title}
         </h1>
         <p className="mt-4 font-mono text-xs uppercase tracking-[0.04em] text-muted">{frontmatter.date}</p>
-        <div className="mt-10 h-[280px] lg:h-[420px] overflow-hidden rounded-[14px] border border-line relative bg-surface">
+        <div className="mt-10 aspect-[1240/525] overflow-hidden rounded-[14px] border border-line relative bg-surface">
           <Image
             src={frontmatter.image}
             alt={`${frontmatter.title} cover`}

@@ -1,21 +1,13 @@
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
 import Image from "next/image"
-import { ReactNode } from "react";
 
-export default function CardExp(props: { image: string | StaticImport; logo: string | StaticImport; subheading: ReactNode; title: ReactNode; }) {
+export default function CardExp(props: { logo: StaticImport; logoClassName: string; subheading: string; title: string; }) {
   return (
-    <div className="flex items-end">
-      <div className="relative">
-        <div className="relative">
-          <Image src={props.image} alt="Card" className="" />
-          <div className="absolute top-8 left-8">
-            <Image src={props.logo} alt="Logo" className="h-12 w-auto" />
-          </div>
-        </div>
-        <div className="absolute bottom-8 left-8">
-          <h2 className="text-white text-l uppercase">{props.subheading}</h2>
-          <h1 className="text-white text-4xl">{props.title}</h1>
-        </div>
+    <div className="h-60 p-7 rounded-[14px] bg-surface border border-line flex flex-col justify-between">
+      <Image src={props.logo} alt={`${props.title} logo`} className={`${props.logoClassName} w-auto max-w-40 object-contain`} />
+      <div>
+        <p className="font-mono text-xs uppercase tracking-[0.04em] text-muted mb-1.5">{props.subheading}</p>
+        <h3 className="font-display text-[26px] font-medium tracking-[-0.02em]">{props.title}</h3>
       </div>
     </div>
   );

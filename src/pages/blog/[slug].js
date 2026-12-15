@@ -5,75 +5,79 @@ import grayMatter from "gray-matter";
 import ReactMarkdown from "react-markdown";
 import '../../app/globals.css';
 import Footer from '../../Sections/PortfolioFooter';
-import { PiArrowLeftThin } from "react-icons/pi";
+import { FiArrowLeft } from "react-icons/fi";
 import Link from "next/link";
-import Navbar from '../../Components/PortfolioNavbar';
+import TopBar from '../../Components/TopBar';
 import Image from 'next/image';
+import { fontVariables } from '../../lib/fonts';
+
+const markdownComponents = {
+  h2: ({ node, ...props }) => (
+    <h2 className="font-display text-[28px] font-medium tracking-[-0.02em] text-paper pt-4" {...props} />
+  ),
+  h3: ({ node, ...props }) => (
+    <h3 className="font-display text-xl font-medium text-paper" {...props} />
+  ),
+  p: ({ node, ...props }) => <p {...props} />,
+  strong: ({ node, ...props }) => <strong className="text-paper font-semibold" {...props} />,
+  ul: ({ node, ordered, ...props }) => (
+    <ul className="list-disc marker:text-signal space-y-2" {...props} />
+  ),
+  li: ({ node, ...props }) => <li className="ml-6 pl-1" {...props} />,
+  a: ({ node, ...props }) => (
+    <a className="text-paper underline underline-offset-4 decoration-signal" target="_blank" rel="noopener noreferrer" {...props} />
+  ),
+  code: ({ node, ...props }) => (
+    <code className="font-mono text-[0.9em] text-paper bg-surface border border-line rounded px-1.5 py-0.5" {...props} />
+  ),
+  img: ({ src, alt }) => (
+    <Image
+      src={src}
+      alt={alt}
+      width={1240}
+      height={920}
+      unoptimized={src.endsWith(".gif")}
+      className="w-full h-auto rounded-[14px] border border-line"
+    />
+  ),
+};
 
 const BlogPost = ({ frontmatter, content }) => {
   const paragraphs = content.split("\n\n");
 
   return (
-    <>
-      <main className="bg-zinc-800 min-h-screen lg:flex lg:align-middle lg:justify-center text-white pl-4 pr-4 lg:pl-0 lg:pr-0">
-        <div className="container max-w-5xl">
-          <Navbar/>
-          <Link href="/">
-            <div className="flex items-center justify-start mt-4 lg:mt-16 cursor-pointer">
-              <PiArrowLeftThin className="text-4xl mr-2 lg:text-5xl" />
-            </div>
-          </Link>
-          <h1 className="text-5xl mt-4 lg:mt-8 mb-2">
-            <Link href="#">
-              {frontmatter.title}
-            </Link>
-          </h1>
-          <p className="">
-            <Link href="#">
-              {frontmatter.date}
-            </Link>
-          </p>
-          <div className="mt-4 lg:mt-8 aspect-w-1 aspect-h-1 h-[280px] lg:h-[360px] lg:max-h-[360px] overflow-hidden rounded-2xl relative">
+    <div className={`${fontVariables} font-sans`}>
+      <main className="max-w-[1040px] mx-auto px-6 pb-24">
+        <TopBar />
+        <Link href="/portfolio" className="inline-flex items-center gap-2 mt-12 font-mono text-xs uppercase tracking-[0.04em] text-muted hover:text-paper transition-colors">
+          <FiArrowLeft className="size-4" aria-hidden="true" />
+          All projects
+        </Link>
+        <h1 className="mt-8 font-display font-medium text-5xl lg:text-7xl tracking-[-0.035em] leading-[1.02]">
+          {frontmatter.title}
+        </h1>
+        <p className="mt-4 font-mono text-xs uppercase tracking-[0.04em] text-muted">{frontmatter.date}</p>
+        <div className="mt-10 h-[280px] lg:h-[420px] overflow-hidden rounded-[14px] border border-line relative bg-surface">
           <Image
             src={frontmatter.image}
-            alt="Blog Image"
-            className="object-cover w-full h-full object-top"
+            alt={`${frontmatter.title} cover`}
+            className="object-cover object-top"
             fill
             quality={100}
+            priority
           />
         </div>
 
-
-          <div className="sm:max-w-[60%] lg:leading-7 pt-4 pb-4 lg:mt-8">
-            {paragraphs.map((paragraph, index) => {
-              return (
-                <div key={index} className="pb-4 lg:mb-8">
-                  <ReactMarkdown
-                    components={{
-                      ul: ({ node, ordered, ...props }) => (
-                        <ul style={{ listStyle: "disc" }} {...props} />
-                      ),
-                      li: ({ node, ...props }) => (
-                        <li style={{ marginLeft: "1.5rem" }} {...props} />
-                      ),
-                      a: ({ node, ...props }) => (
-                        <a className="underline" target="_none" {...props} />
-                      ),
-                      img: ({ src, alt }) => (
-                        <Image src={src} alt={alt} width={620} height={460} />
-                      ),
-                    }}
-                  >
-                    {paragraph}
-                  </ReactMarkdown>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <article className="max-w-[680px] mt-14 text-lg leading-relaxed text-body space-y-7">
+          {paragraphs.map((paragraph, index) => (
+            <ReactMarkdown key={index} components={markdownComponents}>
+              {paragraph}
+            </ReactMarkdown>
+          ))}
+        </article>
       </main>
-      <Footer></Footer>
-    </>
+      <Footer />
+    </div>
   );
 };
 

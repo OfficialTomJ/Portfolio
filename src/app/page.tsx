@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import TopBar from '../Components/TopBar'
 import PortfolioHead from '../Sections/PortfolioHead'
 import PortfolioProjects from '../Sections/PortfolioProjects'
 import PortfolioExperience from '../Sections/PortfolioExperience'
@@ -8,13 +8,12 @@ import PortfolioFooter from '../Sections/PortfolioFooter'
 export default function Home() {
   return (
     <>
-      <main className="bg-zinc-800 min-h-screen flex align-middle justify-center text-white pl-4 pr-4 lg:pl-0 lg:pr-0">
-        <div className="container max-w-5xl">
-          <PortfolioHead />
-          <PortfolioProjects />
-          <PortfolioExperience />
-          <PortfolioMedia />
-        </div>
+      <main className="max-w-[1040px] mx-auto px-6 pb-24">
+        <TopBar />
+        <PortfolioHead />
+        <PortfolioProjects />
+        <PortfolioExperience />
+        <PortfolioMedia />
       </main>
       <PortfolioFooter />
     </>

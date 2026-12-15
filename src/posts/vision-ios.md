@@ -1,7 +1,7 @@
 ---
 title: VISION iOS App
 date: May 2023 - Jun 2023
-image: /VISION-Article.png
+image: /vision-cover-sim.jpg
 ---
 
 Developed as part of the Apple Foundation Program, VISION is an inspiring AI-powered image generation application designed to overcome creative "writer's block." The app enables users to capture their thoughts in sentences or bullet points, and it then summarises the most important ideas into a Showcase, providing inspiration and momentum for their creative endeavours.
@@ -12,7 +12,7 @@ The app seamlessly integrates with Firebase for user authentication and storage.
 
 [Watch the Demo](https://youtube.com/shorts/VQtC1uc7Wio?feature=share)
 
-![Showcase View](/VISION-Showcase.png)
+![VISION album library](/vision-albums.jpg)
 
 ![Apple Foundation Cohort 2](/Foundation-Cohort.jpg)
 

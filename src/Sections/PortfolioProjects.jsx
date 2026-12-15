@@ -1,18 +1,26 @@
 import Card from '../Components/Card.tsx'
-import VISION from "../../public/VISION-BG.png";
-import BLVCK from "../../public/BLVCK-BG.png";
-import OVERBOOKD from "../../public/OVERBOOKD-BG.png";
+import SectionHeader from '../Components/SectionHeader.tsx'
+import CHRONICLES from "../../public/CHRONICLES-BG.jpg";
+import VISION from "../../public/vision-card.jpg";
+import BLVCK from "../../public/blvck-card.jpg";
+import OVERBOOKD from "../../public/overbookd-card.jpg";
+
+const projects = [
+  { image: CHRONICLES, title: "Chronicles", subheading: "Full-stack Platform", link: "/blog/chronicles" },
+  { image: VISION, title: "VISION", subheading: "iOS App", link: "/blog/vision-ios" },
+  { image: BLVCK, title: "BLVCK Paris", subheading: "E-Commerce", link: "/blog/blvck-paris" },
+  { image: OVERBOOKD, title: "Overbookd", subheading: "Web App", link: "/blog/overbookd" },
+];
 
 export default function PortfolioProjects() {
     return (
-        <section className="pt-12">
-        <h2 className="pb-6">My projects</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Card image={VISION} title="VISION iOS App" subheading="Application" link="/blog/vision-ios" />
-            <Card image={BLVCK} title="BLVCK Paris" subheading="E-Commerce" link="/blog/blvck-paris" />
-            <Card image={OVERBOOKD} title="Overbookd" subheading="Application" link="/blog/overbookd" />
-
-        </div>
+        <section className="py-12">
+            <SectionHeader index="01" title="Projects" aside={`${projects.length} case studies`} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10">
+                {projects.map((project, i) => (
+                    <Card key={project.title} index={String(i + 1).padStart(2, "0")} {...project} />
+                ))}
+            </div>
         </section>
     )
 }

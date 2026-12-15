@@ -24,9 +24,13 @@ module.exports = {
         "50%": { transform: "rotate(10deg)" },
         "60%": { transform: "rotate(0deg)" },
       },
+      blink: {
+        "50%": { opacity: "0" },
+      },
     },
     animation: {
       wave: "wave 2s ease-in-out infinite",
+      blink: "blink 1.1s steps(1) infinite",
     },
   },
   plugins: [],

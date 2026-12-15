@@ -7,7 +7,7 @@ import LinkBox from '@/Components/LinkBox';
 export default function Links() {
   
   return (
-    <main className="bg-zinc-800 min-h-screen flex flex-col align-middle items-center justify-center text-white pl-4 pr-4 lg:pl-0 lg:pr-0 pt-24 pb-12">
+    <main className="min-h-screen flex flex-col items-center justify-center px-4 pt-24 pb-12">
       <div className="max-w-lg">
         <div className="container max-w-2xl flex flex-col items-center">
           <Image
@@ -19,8 +19,8 @@ export default function Links() {
             Hey there, I&apos;m Tom!{" "}
             <span className="inline-block animate-wave">👋</span>
           </p>
-          <p className="font-semibold text-center">@officialtomj</p>
-          <p className="text-center pb-12 pt-4">
+          <p className="font-display font-semibold text-center">@officialtomj</p>
+          <p className="text-center text-body pb-12 pt-4">
             🇦🇺 25 | Sydney Australia <br></br>
             💰 Crypto since 2015
           </p>
@@ -29,7 +29,7 @@ export default function Links() {
           title="THE BLUEPRINT, FREE CRYPTO TRADING COURSE 🎓"
           href="https://mentor.thomas-johnston.com/"
         />
-        <div className="bg-slate-50 h-px w-full opacity-30 mb-6"></div>
+        <div className="bg-line h-px w-full mb-4 mt-2"></div>
         <LinkBox
           title="SUBSCRIBE TO THE CRYPTO CHRONICLES NEWSLETTER 📬"
           href="https://crypto-chronicles.beehiiv.com/"
@@ -51,7 +51,7 @@ export default function Links() {
           title="Subscribe to me on YouTube! 🎥"
           href="https://www.youtube.com/@OfficialTomJ"
         />
-        <div className="bg-slate-50 h-px w-full opacity-30 mb-6"></div>
+        <div className="bg-line h-px w-full mb-4 mt-2"></div>
         <LinkBox
           title="Personal Portfolio 👔"
           href="https://www.thomas-johnston.com/portfolio"

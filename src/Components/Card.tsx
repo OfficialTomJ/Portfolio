@@ -1,27 +1,32 @@
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
 import Image from "next/image"
-import { ReactNode } from "react";
-import { FaArrowRight } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 
-export default function Card(props: { link: string | undefined; image: string | StaticImport; subheading: ReactNode; title: ReactNode; }) {
+export default function Card(props: { link: string; image: StaticImport; index: string; subheading: string; title: string; imagePosition?: string }) {
+  const external = props.link.startsWith("http");
   return (
-    <div className="flex items-end">
-      <a href={props.link} rel="noopener noreferrer">
-        <div className="relative group">
-          <Image
-            src={props.image}
-            alt="Card"
-            className="brightness-50 rounded-lg transition-all duration-300 hover:scale-[1.03]"
-          />
-          <div className="absolute bottom-8 left-8">
-            <h2 className="text-white text-l uppercase">{props.subheading}</h2>
-            <h1 className="text-white text-4xl max-w-[200px] sm:max-w-none">{props.title}</h1>
-          </div>
-          <div className="absolute bottom-8 right-8 lg:opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <FaArrowRight className="text-white text-2xl" />
-          </div>
+    <a
+      href={props.link}
+      className="group flex flex-col gap-[18px]"
+      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+    >
+      <div className="aspect-[81/64] overflow-hidden rounded-[14px] border border-line bg-surface">
+        <Image
+          src={props.image}
+          alt={props.title}
+          sizes="(min-width: 1040px) 508px, 100vw"
+          className={`size-full object-cover ${props.imagePosition ?? "object-center"} transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.03]`}
+        />
+      </div>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.04em] text-muted mb-1.5">{props.index} · {props.subheading}</p>
+          <h3 className="font-display text-[26px] font-medium tracking-[-0.02em]">{props.title}</h3>
         </div>
-      </a>
-    </div>
+        <span className="flex-none size-10 rounded-full bg-signal text-ink flex items-center justify-center transition-transform duration-250 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]">
+          <FiArrowUpRight className="size-[18px]" aria-hidden="true" />
+        </span>
+      </div>
+    </a>
   );
 }

@@ -1,2 +1,26 @@
 @import "tailwindcss";
 @config "../../tailwind.config.js";
+
+@theme inline {
+  --color-ink: #0c0d0f;
+  --color-surface: #15171a;
+  --color-line: #23262b;
+  --color-line-strong: #33373d;
+  --color-paper: #eceae4;
+  --color-body: #c9c7c1;
+  --color-muted: #9a9da3;
+  --color-signal: #ff6719;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-ink text-paper font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-signal text-ink;
+  }
+}

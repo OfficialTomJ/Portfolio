@@ -7,6 +7,8 @@ import '../../app/globals.css';
 import Footer from '../../Sections/PortfolioFooter';
 import { FiArrowLeft } from "react-icons/fi";
 import Link from "next/link";
+import Head from "next/head";
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../../lib/seo';
 import TopBar from '../../Components/TopBar';
 import Image from 'next/image';
 import { fontVariables } from '../../lib/fonts';
@@ -42,11 +44,34 @@ const markdownComponents = {
   ),
 };
 
-const BlogPost = ({ frontmatter, content }) => {
+const BlogPost = ({ frontmatter, content, slug }) => {
   const paragraphs = content.split("\n\n");
+  const title = `${frontmatter.title} · ${SITE_NAME}`;
+  const url = `${SITE_URL}/blog/${slug}`;
+  const image = `${SITE_URL}${OG_IMAGE.url}`;
 
   return (
     <div className={`${fontVariables} font-sans`}>
+      <Head>
+        <title>{title}</title>
+        <meta name="description" content={SITE_DESCRIPTION} />
+        <link rel="icon" href="/icon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-icon.png" />
+        <link rel="canonical" href={url} />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={SITE_DESCRIPTION} />
+        <meta property="og:url" content={url} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content={String(OG_IMAGE.width)} />
+        <meta property="og:image:height" content={String(OG_IMAGE.height)} />
+        <meta property="og:image:alt" content={OG_IMAGE.alt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={SITE_DESCRIPTION} />
+        <meta name="twitter:image" content={image} />
+      </Head>
       <main className="max-w-[1040px] mx-auto px-6 pb-24">
         <TopBar />
         <Link href="/portfolio" className="inline-flex items-center gap-2 mt-12 font-mono text-xs uppercase tracking-[0.04em] text-muted hover:text-paper transition-colors">
@@ -107,6 +132,7 @@ export async function getStaticProps({ params }) {
         date: data.date.toString(),
       },
       content,
+      slug,
     },
   };
 }

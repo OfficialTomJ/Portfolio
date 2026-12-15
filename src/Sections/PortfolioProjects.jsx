@@ -1,9 +1,9 @@
 import Card from '../Components/Card.tsx'
 import SectionHeader from '../Components/SectionHeader.tsx'
 import CHRONICLES from "../../public/CHRONICLES-BG.jpg";
-import VISION from "../../public/VISION-BG.png";
-import BLVCK from "../../public/BLVCK-BG.png";
-import OVERBOOKD from "../../public/OVERBOOKD-BG.png";
+import VISION from "../../public/vision-card.jpg";
+import BLVCK from "../../public/blvck-card.jpg";
+import OVERBOOKD from "../../public/overbookd-card.jpg";
 
 const projects = [
   { image: CHRONICLES, title: "Chronicles", subheading: "Full-stack Platform", link: "/blog/chronicles" },

@@ -1,7 +1,7 @@
 ---
 title: Overbookd
 date: 2017 – 2018 · Rebuilt 2026
-image: /OVERBOOKD-ArticleBg.png
+image: /overbookd-cover.jpg
 ---
 
 Overbookd was my first web app: a real-time project manager for teams, with projects, goals, prioritised tasks and a chat on every task. I built it at 17–18, straight out of high school and before AI coding tools existed. My partner Julian O'Hayon designed it and I was the solo developer. We launched a public beta in 2017 and shut it down in late 2018.

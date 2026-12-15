@@ -44,7 +44,7 @@ The E2E environment is locked down on purpose. Next is told not to load `.env` f
 - **Health monitoring.** An hourly workflow checks that data syncs are fresh, come from the expected account and haven't failed, then reports to an external uptime monitor that alerts me when something stops.
 - **Separating public from private.** The platform started in the same repository as this portfolio. As it grew, I split it into its own private repo and Vercel project so the portfolio could stay public without exposing private strategy logic, and I added git hooks so private branches can't be pushed by mistake.
 
-![Public Portfolio: return in USD and against Bitcoin](/chronicles-portfolio.jpg)
+![Public Portfolio: 2025 return in USD](/chronicles-portfolio-2025.jpg)
 
 ## What I'd do next
 

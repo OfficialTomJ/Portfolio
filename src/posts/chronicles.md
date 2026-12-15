@@ -1,7 +1,7 @@
 ---
 title: Chronicles
 date: 2026 – Present · mentor.thomas-johnston.com
-image: /chronicles-cover-episodes.jpg
+image: /chronicles-cover-2025.jpg
 ---
 
 Chronicles is the platform behind [mentor.thomas-johnston.com](https://mentor.thomas-johnston.com): a free crypto course called The Blueprint, a public Performance Journal and a public portfolio tracker. I design, build and run it on my own, alongside my day job as a Software Engineer. This post is about how it's engineered rather than what it teaches.

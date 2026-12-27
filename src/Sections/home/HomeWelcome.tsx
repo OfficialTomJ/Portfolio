@@ -40,7 +40,7 @@ export default function HomeWelcome({ preview }: { preview: boolean }) {
       <h1
         ref={heading}
         tabIndex={-1}
-        className="mt-5 flex flex-col font-serif font-semibold text-[clamp(38px,10vw,58px)] leading-[1.12] tracking-[-0.02em] outline-none"
+        className="mt-5 flex flex-col font-semibold text-[clamp(38px,10vw,60px)] leading-[1.1] tracking-[-0.045em] outline-none"
       >
         <Lines lines={['You’re in.']} start="0.15s" />
       </h1>
@@ -51,7 +51,7 @@ export default function HomeWelcome({ preview }: { preview: boolean }) {
       </p>
 
       <section className="mt-10 w-full max-w-[440px]">
-        <h2 className={`${styles.after} mb-4 font-serif text-[25px] font-semibold leading-tight`} style={step(1)}>
+        <h2 className={`${styles.after} mb-4 text-[22px] font-semibold leading-tight tracking-[-0.02em]`} style={step(1)}>
           What brought you here?
         </h2>
         <div className="flex flex-col gap-2.5">
@@ -62,7 +62,7 @@ export default function HomeWelcome({ preview }: { preview: boolean }) {
               aria-pressed={picked === i}
               onClick={() => setPicked(i)}
               style={step(i + 2)}
-              className={`${styles.after} min-h-[54px] cursor-pointer rounded-[10px] border border-[#3a3a3a] px-4 font-medium transition-colors hover:border-[#8f8f8f] aria-pressed:border-signal`}
+              className={`${styles.after} min-h-[54px] cursor-pointer rounded-xl border border-transparent bg-[#1c1c1c] px-4 font-medium transition-colors hover:bg-[#262626] aria-pressed:border-white`}
             >
               {label}
             </button>
@@ -72,7 +72,7 @@ export default function HomeWelcome({ preview }: { preview: boolean }) {
           {next && (
             <div key={next.label} className={`${styles.status} mt-6`}>
               <p className="text-[17px] leading-[1.55] text-[#a8a8a8] text-balance">{next.text}</p>
-              <a href={next.href} className="mt-1 inline-flex min-h-[46px] items-center text-[17px] font-semibold text-signal underline underline-offset-[5px]">
+              <a href={next.href} className="mt-1 inline-flex min-h-[46px] items-center text-[17px] font-semibold text-white underline underline-offset-[5px]">
                 {next.link}
               </a>
             </div>

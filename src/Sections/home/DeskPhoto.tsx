@@ -33,7 +33,7 @@ export default function DeskPhoto() {
   }, [])
 
   return (
-    <div ref={frame} className={`${styles.photo} mt-[clamp(38px,4vw,52px)] aspect-2/1 w-full max-w-[440px]`}>
+    <div ref={frame} className={`${styles.photo} aspect-2/1 w-full`}>
       <Image
         src={desk}
         alt="Tom at his desk, looking at charts on two wide monitors"

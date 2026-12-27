@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import Link from 'next/link'
 import { FaInstagram } from 'react-icons/fa6'
 import { SiSubstack } from 'react-icons/si'
-import DeskPhoto from './DeskPhoto'
+import { compact, followerCount } from '../../lib/followers'
 import Portrait from './Portrait'
 import { Lines, Words, step } from './Reveal'
 import styles from './home.module.css'
@@ -11,27 +11,33 @@ const FORBES =
   'https://www.forbes.com/sites/elainepofeldt/2019/08/25/how-two-young-entrepreneurs-created-a-million-dollar-streetwear-brand/'
 const SUBSTACK = 'https://thomasjohnston.substack.com'
 
-const socials = [
-  { label: '@officialtomj', name: 'Instagram', href: 'https://www.instagram.com/officialtomj', Icon: FaInstagram },
-  { label: 'Substack', name: 'Substack', href: SUBSTACK, Icon: SiSubstack },
-]
+export default async function HomeIntro() {
+  const followers = compact(await followerCount())
+  const socials = [
+    {
+      label: `${followers} followers`,
+      name: `Instagram, @officialtomj, ${followers} followers`,
+      href: 'https://www.instagram.com/officialtomj',
+      Icon: FaInstagram,
+    },
+    { label: 'Substack', name: 'Substack', href: SUBSTACK, Icon: SiSubstack },
+  ]
 
-export default function HomeIntro() {
   return (
     <>
       <Portrait />
-      <h1 className="mt-5 flex flex-col font-serif font-semibold text-[clamp(34px,9.4vw,58px)] leading-[1.12] tracking-[-0.02em]">
+      <h1 className="mt-5 flex flex-col font-semibold text-[clamp(34px,9.6vw,60px)] leading-[1.1] tracking-[-0.045em]">
         <Lines lines={['Hey, I’m Tom.', 'I’m building a life', 'off the usual path.']} />
       </h1>
 
-      <nav aria-label="Social" className="mt-3.5 flex flex-wrap justify-center gap-x-[22px]">
+      <nav aria-label="Social" className="mt-6 flex flex-wrap justify-center gap-2">
         {socials.map(({ label, name, href, Icon }, i) => (
           <a
             key={name}
             href={href}
-            aria-label={label === name ? undefined : `${name}, ${label}`}
+            aria-label={name}
             style={step(i)}
-            className={`${styles.social} inline-flex min-h-11 items-center gap-2 px-1 text-[15px] font-medium text-[#d0d0d0] hover:text-white`}
+            className={`${styles.social} inline-flex h-11 items-center gap-2 rounded-full bg-[#1c1c1c] pr-4 pl-3.5 text-[15px] max-[359px]:pr-3 max-[359px]:pl-2.5 max-[359px]:text-sm font-medium hover:bg-[#262626]`}
           >
             <Icon size={16} aria-hidden="true" />
             {label}
@@ -39,7 +45,7 @@ export default function HomeIntro() {
         ))}
       </nav>
 
-      <p className="mt-[clamp(18px,2vw,24px)] max-w-[520px] text-[clamp(18px,4.6vw,20px)] leading-[1.6] text-[#b8b8b8] text-pretty">
+      <p className="mt-[clamp(24px,2.4vw,30px)] max-w-[520px] text-[clamp(18px,4.6vw,20px)] leading-[1.6] text-[#b8b8b8] text-pretty">
         <Words>
           {[
             'I co-founded',
@@ -52,8 +58,6 @@ export default function HomeIntro() {
           ]}
         </Words>
       </p>
-
-      <DeskPhoto />
     </>
   )
 }

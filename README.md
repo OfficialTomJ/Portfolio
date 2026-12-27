@@ -15,6 +15,10 @@ npm run dev
 
 Deployed on Vercel. Every push to `main` goes to production at thomas-johnston.com, and pull requests get preview deployments.
 
+## Follower count
+
+The homepage shows Instagram followers. Set `INSTAGRAM_ACCESS_TOKEN` in Vercel to keep it current, checked at most once an hour. The token comes from Meta's app dashboard and lasts 60 days, so it has to be renewed. Without it, or if it expires, the page shows the number saved in `src/lib/followers.ts`.
+
 ## Homepage signup
 
 The signup on `/` is off by default. In production the form says the letters aren't open yet. Everywhere else it pretends to work, so the page after signup can be reviewed without saving anyone.

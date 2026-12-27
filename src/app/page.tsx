@@ -3,7 +3,6 @@ import Link from 'next/link'
 import HomeIntro from '../Sections/home/HomeIntro'
 import HomeSignup from '../Sections/home/HomeSignup'
 import styles from '../Sections/home/home.module.css'
-import { lora } from '../lib/homeFonts'
 import { SITE_NAME } from '../lib/seo'
 
 const description = 'I’m building a life off the usual path, and writing letters about it. What worked, what broke, what’s next.'
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className={`${lora.variable} ${styles.page} flex min-h-svh flex-col items-center bg-black px-5 pt-[clamp(28px,6vw,80px)] text-center text-[#f7f7f7]`}>
+    <div className={`${styles.page} flex min-h-svh flex-col items-center bg-black px-5 pt-[clamp(28px,6vw,80px)] text-center text-[#f7f7f7]`}>
       <main className="flex w-full flex-col items-center">
         <HomeSignup intro={<HomeIntro />} />
       </main>

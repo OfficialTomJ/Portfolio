@@ -14,7 +14,6 @@
   --font-display: var(--font-space-grotesk), ui-sans-serif, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --font-serif: var(--font-lora), Georgia, serif;
 }
 
 @layer base {

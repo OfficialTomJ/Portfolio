@@ -44,12 +44,11 @@
 }
 
 .storyLink:hover {
-  text-decoration-color: var(--color-signal);
+  text-decoration-color: #fff;
 }
 
 .photo {
   overflow: hidden;
-  border-radius: 16px;
 }
 
 /* Slightly oversized so the drift never shows an edge. */
@@ -63,10 +62,6 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-}
-
-.joinLabel {
-  display: inline-block;
   translate: var(--pull-x, 0) var(--pull-y, 0);
 }
 
@@ -83,7 +78,7 @@
   .social {
     animation: pop 0.6s var(--ease-back) backwards;
     animation-delay: calc(1.2s + var(--i) * 0.08s);
-    transition: translate 0.3s var(--ease-soft), scale 0.3s var(--ease-soft), color 0.2s;
+    transition: translate 0.3s var(--ease-soft), scale 0.3s var(--ease-soft), background-color 0.2s;
   }
 
   .word {
@@ -91,7 +86,7 @@
     animation-delay: calc(1.27s + var(--i) * 0.018s);
   }
 
-  .photo {
+  .card {
     animation: lift 1s var(--ease-strong) 1.9s backwards;
   }
 
@@ -101,20 +96,20 @@
   }
 
   .heading {
-    animation: slide 0.5s var(--ease-soft) 2.4s backwards;
+    animation: slide 0.5s var(--ease-soft) 2.05s backwards;
   }
 
   .subheading {
-    animation: slide 0.5s var(--ease-soft) 2.47s backwards;
+    animation: slide 0.5s var(--ease-soft) 2.12s backwards;
   }
 
   .form {
-    animation: nudge 0.5s var(--ease-soft) 2.9s backwards;
+    animation: nudge 0.5s var(--ease-soft) 2.3s backwards;
   }
 
   .smallPrint,
   .footer {
-    animation: fade 0.6s ease-out 3.2s backwards;
+    animation: fade 0.6s ease-out 2.5s backwards;
   }
 
   .status {
@@ -132,9 +127,9 @@
     inset: -50% auto -50% 0;
     z-index: -1;
     width: 45%;
-    background: linear-gradient(105deg, transparent 20%, rgb(255 255 255 / 0.45) 50%, transparent 80%);
+    background: linear-gradient(105deg, transparent 20%, rgb(0 0 0 / 0.14) 50%, transparent 80%);
     transform: translateX(-160%) skewX(-12deg);
-    animation: shimmer 3.2s ease-in-out 3.6s infinite;
+    animation: shimmer 3.2s ease-in-out 3s infinite;
     pointer-events: none;
   }
 
@@ -142,7 +137,7 @@
     animation: none;
   }
 
-  .joinLabel {
+  .join {
     transition: translate 0.4s var(--ease-soft);
   }
 

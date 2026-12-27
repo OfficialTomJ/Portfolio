@@ -4,7 +4,8 @@ const nextConfig = {
   images: { qualities: [75, 100] },
   async redirects() {
     return [
-      { source: "/", destination: "/portfolio", permanent: true },
+      // The homepage replaced the old link-in-bio page.
+      { source: "/links", destination: "/", permanent: false },
       { source: "/chronicles", destination: "https://thomasjohnston.substack.com/", permanent: true },
       { source: "/substack", destination: "https://thomasjohnston.substack.com/", permanent: true },
       { source: "/discord", destination: "https://discord.gg/8tK967YJ6y", permanent: true },

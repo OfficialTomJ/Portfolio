@@ -53,7 +53,7 @@ export async function POST(request: Request) {
   })
   if (created.error) return failed('save', created.error)
 
-  // Starts the welcome letters, and records what they agreed to and where they came from.
+  // Starts the welcome email, and records what they agreed to and where they came from.
   const joined = await resend.events.send(
     {
       event: 'letters.joined',
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
     { idempotencyKey: `letters_joined/${created.data.id}` },
   )
   // They're on the list either way, so don't ask them to sign up again.
-  if (joined.error) console.error('Signup: could not start the welcome letters', joined.error)
+  if (joined.error) console.error('Signup: could not start the welcome email', joined.error)
 
   return reply(200, { ok: true })
 }

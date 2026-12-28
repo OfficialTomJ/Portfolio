@@ -70,7 +70,7 @@ export default function HomeSignup({ intro }: { intro: ReactNode }) {
         <DeskClip />
 
         <div className="p-5 sm:p-6">
-          <form onSubmit={submit} noValidate className={`${styles.form} relative flex gap-2 max-[359px]:flex-col`}>
+          <form onSubmit={submit} noValidate className={`${styles.form} relative flex gap-2 max-sm:flex-col`}>
             <input
               ref={input}
               type="email"
@@ -81,7 +81,7 @@ export default function HomeSignup({ intro }: { intro: ReactNode }) {
               autoComplete="email"
               placeholder="Type your email"
               onChange={() => status !== 'idle' && status !== 'sending' && setStatus('idle')}
-              className="h-[52px] min-w-0 flex-1 max-[359px]:flex-none rounded-[10px] border border-[#333] bg-black px-3.5 text-base outline-none placeholder:text-[#9b9b9b] focus:border-white"
+              className="h-[52px] min-w-0 flex-1 max-sm:flex-none rounded-[10px] border border-[#333] bg-black px-3.5 text-base outline-none placeholder:text-[#9b9b9b] focus:border-white"
             />
             {/* Hidden from people. Bots that fill it in are ignored. */}
             <div aria-hidden="true" className="absolute -left-[9999px]">

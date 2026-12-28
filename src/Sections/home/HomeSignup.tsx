@@ -60,11 +60,10 @@ export default function HomeSignup({ intro }: { intro: ReactNode }) {
       >
         <div className="px-5 pt-5 pb-[18px] sm:px-6 sm:pt-6">
           <h2 id="letters" className={`${styles.heading} text-[22px] font-semibold leading-tight tracking-[-0.02em]`}>
-            What worked, <span className="whitespace-nowrap">what broke,</span>{' '}
-            <span className="whitespace-nowrap">what’s next.</span>
+            Follow along by email.
           </h2>
           <p className={`${styles.subheading} mt-1.5 text-base leading-normal text-[#a8a8a8] text-pretty`}>
-            I write it down as I go, and send it to you by email.
+            A behind-the-scenes letter on what I’m building, including the parts that go wrong.
           </p>
         </div>
 

@@ -62,7 +62,7 @@ export default function HomeWelcome({ preview }: { preview: boolean }) {
               aria-pressed={picked === i}
               onClick={() => setPicked(i)}
               style={step(i + 2)}
-              className={`${styles.after} min-h-[54px] cursor-pointer rounded-xl border border-transparent bg-[#1c1c1c] px-4 font-medium transition-colors hover:bg-[#262626] aria-pressed:border-white`}
+              className={`${styles.after} min-h-[54px] cursor-pointer rounded-xl border border-transparent bg-[#1c1c1c] px-4 font-medium transition-colors hover:bg-[#262626] aria-pressed:border-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal`}
             >
               {label}
             </button>
@@ -72,7 +72,7 @@ export default function HomeWelcome({ preview }: { preview: boolean }) {
           {next && (
             <div key={next.label} className={`${styles.status} mt-6`}>
               <p className="text-[17px] leading-[1.55] text-[#a8a8a8] text-balance">{next.text}</p>
-              <a href={next.href} className="mt-1 inline-flex min-h-[46px] items-center text-[17px] font-semibold text-white underline underline-offset-[5px]">
+              <a href={next.href} className={`${styles.storyLink} mt-1 inline-flex min-h-[46px] items-center text-[17px] font-semibold`}>
                 {next.link}
               </a>
             </div>

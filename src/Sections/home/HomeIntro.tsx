@@ -1,4 +1,3 @@
-import { Fragment } from 'react'
 import Link from 'next/link'
 import { SiSubstack } from 'react-icons/si'
 import { compact, followerCount } from '../../lib/followers'
@@ -26,8 +25,8 @@ export default async function HomeIntro() {
   return (
     <>
       <Portrait />
-      <h1 className="mt-5 flex flex-col font-semibold text-[clamp(29px,9.2vw,60px)] leading-[1.1] tracking-[-0.045em]">
-        <Lines lines={['Hey, I’m Tom.', 'I share how I build', 'brands and software.']} />
+      <h1 className="mt-5 flex flex-col font-semibold text-[clamp(25px,7.9vw,60px)] leading-[1.1] tracking-[-0.045em]">
+        <Lines lines={['Hey, I’m Tom.', 'I trade markets and build', 'things I wish existed.']} />
       </h1>
 
       <nav aria-label="Social" className="mt-6 flex flex-wrap justify-center gap-2">
@@ -50,11 +49,11 @@ export default async function HomeIntro() {
           {[
             'I co-founded',
             <a key="blvck" className={styles.storyLink} href={FORBES}>BLVCK Paris</a>,
-            'in 2017 and later sold it. Markets taught me how to take risk. Now I write',
+            'off the back of an Instagram page and later sold it. Then I got hooked on markets, which taught me how to take risk. Now I write',
             <Link key="software" className={styles.storyLink} href="/portfolio">software</Link>,
             'and build',
-            <Fragment key="chronicles"><a className={styles.storyLink} href={SUBSTACK}>Chronicles</a>.</Fragment>,
-            'If you’re building something too, you’re in the right place.',
+            <a key="chronicles" className={styles.storyLink} href={SUBSTACK}>Chronicles</a>,
+            'on the side. A lot has gone right, a lot has gone wrong. If you’re building something too, I’ll share what I learn.',
           ]}
         </Words>
       </p>

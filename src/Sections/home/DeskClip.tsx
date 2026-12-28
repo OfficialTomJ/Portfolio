@@ -6,8 +6,8 @@ import styles from './home.module.css'
 type Connection = { saveData?: boolean; effectiveType?: string }
 
 /**
- * Silent loop above the email box. To swap in new footage, replace the three
- * public/home-clip files: a wide (16:9) .mp4 and .webm, and a .jpg of the first frame.
+ * Silent loop above the email box. To swap in new footage, replace the two
+ * public/home-clip files: a wide (16:9) .mp4 and a .jpg of its first frame.
  *
  * Stays on the still picture for people who prefer less motion, are saving data
  * or have a very slow connection. It also drifts a little as the page scrolls.
@@ -52,14 +52,12 @@ export default function DeskClip() {
         className={`${styles.clip} size-full object-cover`}
         poster="/home-clip.jpg"
         aria-label="Tom at his desk, looking at charts on two wide monitors"
-        role="img"
         preload="none"
         muted
         loop
         playsInline
         disablePictureInPicture
       >
-        <source src="/home-clip.webm" type="video/webm" />
         <source src="/home-clip.mp4" type="video/mp4" />
       </video>
     </div>

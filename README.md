@@ -34,4 +34,4 @@ To turn it on, set all four in Vercel:
 
 Each signup saves `letters_joined_at`, `letters_consent` and `letters_source` on the contact, so those contact properties have to exist in Resend. The form only saves contacts; it never sends an email.
 
-`/ig` and `/tiktok` are short links for the bios. They set the source to `instagram` and `tiktok`.
+`/ig` and `/tt` are short links for the bios. They set the source to `instagram` and `tiktok`.

@@ -1,5 +1,5 @@
 /*
- * Homepage motion: one intro on load, a slow drift on the photo, and small
+ * Homepage motion: one intro on load, a slow drift on the clip, and small
  * hover details. Everything moving sits inside the reduced-motion query, so
  * visitors who ask for less motion get the finished page straight away.
  *
@@ -25,7 +25,7 @@
 }
 
 .lineInner,
-.photoImage {
+.clip {
   display: block;
 }
 
@@ -37,22 +37,17 @@
 .storyLink {
   color: #f7f7f7;
   text-decoration: underline;
-  text-decoration-color: #6a6a6a;
+  text-decoration-color: var(--color-signal);
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
-  transition: text-decoration-color 0.2s;
 }
 
 .storyLink:hover {
-  text-decoration-color: #fff;
-}
-
-.photo {
-  overflow: hidden;
+  text-decoration-thickness: 2px;
 }
 
 /* Slightly oversized so the drift never shows an edge. */
-.photoImage {
+.clip {
   scale: 1.1;
   translate: 0 var(--drift, 0%);
   filter: grayscale(1) brightness(0.8);
@@ -90,7 +85,7 @@
     animation: lift 1s var(--ease-strong) 1.9s backwards;
   }
 
-  .photoImage {
+  .clip {
     animation: settle 1.6s var(--ease-soft) 1.9s backwards;
     transition: translate 0.6s ease-out;
   }
@@ -127,7 +122,7 @@
     inset: -50% auto -50% 0;
     z-index: -1;
     width: 45%;
-    background: linear-gradient(105deg, transparent 20%, rgb(0 0 0 / 0.14) 50%, transparent 80%);
+    background: linear-gradient(105deg, transparent 20%, rgb(255 255 255 / 0.45) 50%, transparent 80%);
     transform: translateX(-160%) skewX(-12deg);
     animation: shimmer 3.2s ease-in-out 3s infinite;
     pointer-events: none;

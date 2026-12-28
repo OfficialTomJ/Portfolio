@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent, type PointerEvent, type ReactNode } from 'react'
 import { isEmail } from '../../lib/email'
 import { SMALL_PRINT } from '../../lib/letters'
-import DeskPhoto from './DeskPhoto'
+import DeskClip from './DeskClip'
 import HomeWelcome from './HomeWelcome'
 import styles from './home.module.css'
 
@@ -67,7 +67,7 @@ export default function HomeSignup({ intro }: { intro: ReactNode }) {
           </p>
         </div>
 
-        <DeskPhoto />
+        <DeskClip />
 
         <div className="p-5 sm:p-6">
           <form onSubmit={submit} noValidate className={`${styles.form} relative flex gap-2 max-[359px]:flex-col`}>
@@ -92,7 +92,7 @@ export default function HomeSignup({ intro }: { intro: ReactNode }) {
               disabled={status === 'sending'}
               onPointerMove={pull}
               onPointerLeave={release}
-              className={`${styles.join} h-[52px] shrink-0 cursor-pointer rounded-[10px] bg-white px-[18px] font-semibold text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-default disabled:opacity-60`}
+              className={`${styles.join} h-[52px] shrink-0 cursor-pointer rounded-[10px] bg-signal px-[18px] font-semibold text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-default disabled:opacity-60`}
             >
               Sign me up
             </button>

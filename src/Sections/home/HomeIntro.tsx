@@ -26,8 +26,8 @@ export default async function HomeIntro() {
   return (
     <>
       <Portrait />
-      <h1 className="mt-5 flex flex-col font-semibold text-[clamp(27px,8.7vw,60px)] leading-[1.1] tracking-[-0.045em]">
-        <Lines lines={['Hey, I’m Tom.', ['I build brands', 'and software,'], 'and share how it goes.']} />
+      <h1 className="mt-5 flex flex-col font-semibold text-[clamp(26px,8.4vw,60px)] leading-[1.1] tracking-[-0.045em]">
+        <Lines lines={['Hey, I’m Tom.', ['I build brands', 'and software,'], 'then share how it goes.']} />
       </h1>
 
       <nav aria-label="Social" className="mt-6 flex flex-wrap justify-center gap-2">
@@ -54,7 +54,7 @@ export default async function HomeIntro() {
             <Link key="software" className={styles.storyLink} href="/portfolio">software</Link>,
             'and build',
             <Fragment key="chronicles"><a className={styles.storyLink} href={SUBSTACK}>Chronicles</a>.</Fragment>,
-            'I’m sharing the process from the start, for anyone building their own version.',
+            'If you’re building something too, you’re in the right place.',
           ]}
         </Words>
       </p>

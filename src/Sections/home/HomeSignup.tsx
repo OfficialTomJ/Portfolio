@@ -59,8 +59,9 @@ export default function HomeSignup({ intro }: { intro: ReactNode }) {
         className={`${styles.card} mt-[clamp(38px,4vw,52px)] w-full max-w-[460px] overflow-hidden rounded-[20px] border border-[#262626] bg-[#111] text-left`}
       >
         <div className="px-5 pt-5 pb-[18px] sm:px-6 sm:pt-6">
-          <h2 id="letters" className={`${styles.heading} text-[22px] font-semibold leading-tight tracking-[-0.02em] text-balance`}>
-            What worked, what broke, what’s next.
+          <h2 id="letters" className={`${styles.heading} text-[22px] font-semibold leading-tight tracking-[-0.02em]`}>
+            What worked, <span className="whitespace-nowrap">what broke,</span>{' '}
+            <span className="whitespace-nowrap">what’s next.</span>
           </h2>
           <p className={`${styles.subheading} mt-1.5 text-base leading-normal text-[#a8a8a8] text-pretty`}>
             I write it down as I go, and send it to you by email.

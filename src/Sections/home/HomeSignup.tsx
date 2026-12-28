@@ -63,7 +63,7 @@ export default function HomeSignup({ intro }: { intro: ReactNode }) {
             Follow along by email.
           </h2>
           <p className={`${styles.subheading} mt-1.5 text-base leading-normal text-[#a8a8a8] text-pretty`}>
-            A behind-the-scenes letter on what I’m building, including the parts that go wrong.
+            A short letter every two weeks on what I’m building and what goes wrong. Never spam.
           </p>
         </div>
 

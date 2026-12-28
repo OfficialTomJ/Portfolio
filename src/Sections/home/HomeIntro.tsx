@@ -26,8 +26,8 @@ export default async function HomeIntro() {
   return (
     <>
       <Portrait />
-      <h1 className="mt-5 flex flex-col font-semibold text-[clamp(34px,9.6vw,60px)] leading-[1.1] tracking-[-0.045em]">
-        <Lines lines={['Hey, I’m Tom.', 'I’m building a life', 'off the usual path.']} />
+      <h1 className="mt-5 flex flex-col font-semibold text-[clamp(27px,8.6vw,60px)] leading-[1.1] tracking-[-0.045em]">
+        <Lines lines={['Hey, I’m Tom.', 'I build brands, software', 'and a life I like.']} />
       </h1>
 
       <nav aria-label="Social" className="mt-6 flex flex-wrap justify-center gap-2">

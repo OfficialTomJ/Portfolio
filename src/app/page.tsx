@@ -5,8 +5,8 @@ import HomeSignup from '../Sections/home/HomeSignup'
 import styles from '../Sections/home/home.module.css'
 import { SITE_NAME } from '../lib/seo'
 
-const description = 'I’m building a life off the usual path, and sharing the process from the start.'
-const image = { url: '/og-home.png', width: 1200, height: 630, alt: 'Hey, I’m Tom. I’m building a life off the usual path.' }
+const description = 'I build brands, software and a life I like. I’m sharing the process from the start, for anyone building their own version.'
+const image = { url: '/og-home.png', width: 1200, height: 630, alt: 'Hey, I’m Tom. I build brands, software and a life I like.' }
 
 export const metadata: Metadata = {
   title: SITE_NAME,

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { SiSubstack } from 'react-icons/si'
+import { SiSubstack, SiX } from 'react-icons/si'
 import { compact, followerCount } from '../../lib/followers'
 import InstagramIcon from './InstagramIcon'
 import Portrait from './Portrait'
@@ -19,6 +19,7 @@ export default async function HomeIntro() {
       href: 'https://www.instagram.com/officialtomj',
       icon: <InstagramIcon size={18} />,
     },
+    { label: null, name: 'X, @Official_TomJ', href: 'https://x.com/Official_TomJ', icon: <SiX size={15} aria-hidden="true" /> },
     { label: 'Substack', name: 'Substack', href: SUBSTACK, icon: <SiSubstack size={15} className="text-signal" aria-hidden="true" /> },
   ]
 
@@ -35,7 +36,7 @@ export default async function HomeIntro() {
             key={name}
             href={href}
             aria-label={name}
-            className={`${styles.social} inline-flex h-11 items-center gap-2 rounded-full bg-[#1c1c1c] pr-4 pl-3.5 text-[15px] max-[359px]:pr-3 max-[359px]:pl-2.5 max-[359px]:text-sm font-medium hover:bg-[#262626]`}
+            className={`${styles.social} ${label ? 'pr-4 pl-3.5 max-[389px]:pr-3 max-[389px]:pl-2.5' : 'w-11 justify-center'} inline-flex h-11 items-center gap-2 rounded-full bg-[#1c1c1c] text-[15px] max-[389px]:text-sm font-medium hover:bg-[#262626]`}
           >
             {icon}
             {label}

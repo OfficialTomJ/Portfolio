@@ -32,6 +32,12 @@ To turn it on, set all four in Vercel:
 | `RESEND_LETTERS_SEGMENT_ID` | The Resend segment new subscribers join, shared with Blueprint |
 | `RESEND_LETTERS_TOPIC_ID` | The Resend topic they are opted in to. Send letters under this topic |
 
-Each signup saves `letters_joined_at`, `letters_consent` and `letters_source` on the contact, so those contact properties have to exist in Resend. The form only saves contacts; it never sends an email.
+Each signup saves `letters_joined_at`, `letters_consent` and `letters_source` on the contact, so those contact properties have to exist in Resend.
 
 `/ig` and `/tt` are short links for the bios. They set the source to `instagram` and `tiktok`.
+
+### Freebies email
+
+After saving someone, the form sends Resend the event `freebies.requested`. An automation in Resend picks it up and sends the freebies email, once per person. Turn that automation on before `SIGNUP_ENABLED`, or people are promised an email that never comes.
+
+`emails/freebies.html` is the source of the email. To change it, edit the file, then update and publish the template in Resend. Its two pictures are in `public/email`, so they only load once this site is live.

@@ -4,10 +4,14 @@ import { CONSENT } from '../../../lib/letters'
 
 /**
  * Homepage signup. Off until SIGNUP_ENABLED is "true" and all three Resend values are set.
- * It only saves the contact. Nothing here sends an email.
+ * It saves the contact, then tells Resend they asked for the freebies. The Resend
+ * automation on that event sends the email, once per person.
  * While it's off, production answers 503 and every other environment pretends to
  * succeed, so the page after signup can be reviewed without saving anyone.
  */
+
+/** Starts the freebies automation in Resend. */
+const FREEBIES_EVENT = 'freebies.requested'
 
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_PER_WINDOW = 5
@@ -39,7 +43,12 @@ export async function POST(request: Request) {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
   if (tooMany(ip)) return reply(429, { error: 'too_many' })
 
-  const { contacts } = new Resend(RESEND_API_KEY)
+  const { contacts, events } = new Resend(RESEND_API_KEY)
+  // If this fails the form asks them to try again, and the retry only has this left to do.
+  const sendFreebies = async () => {
+    const sent = await events.send({ event: FREEBIES_EVENT, email })
+    return sent.error ? failed('send freebies to', sent.error) : reply(200, { ok: true })
+  }
   const topics = [{ id: topicId, subscription: 'opt_in' as const }]
   // What they agreed to, when, and where they came from.
   const properties = {
@@ -53,15 +62,21 @@ export async function POST(request: Request) {
 
   if (!existing.data) {
     const created = await contacts.create({ email, unsubscribed: false, segments: [{ id: segmentId }], topics, properties })
-    return created.error ? failed('save', created.error) : reply(200, { ok: true })
+    return created.error ? failed('save', created.error) : sendFreebies()
   }
 
-  // Someone already on the list, or who left it, is never changed from here:
+  // The details of someone already on the list, or who left it, never change from here:
   // anyone can type someone else's address into the form.
   if (existing.data.unsubscribed) return reply(200, { ok: true })
   const lists = await contacts.segments.list({ email })
   if (lists.error) return failed('check', lists.error)
-  if (lists.data.data.some((list) => list.id === segmentId)) return reply(200, { ok: true })
+  if (lists.data.data.some((list) => list.id === segmentId)) {
+    // Blueprint members are on the list without having had the freebies.
+    const saved = await contacts.topics.list({ email })
+    if (saved.error) return failed('check topics of', saved.error)
+    const left = saved.data.data.some((topic) => topic.id === topicId && topic.subscription === 'opt_out')
+    return left ? reply(200, { ok: true }) : sendFreebies()
+  }
 
   // Known to Resend but new to the letters. The list comes last, so a failure part way can be retried.
   const updated = await contacts.update({ email, properties })
@@ -69,7 +84,7 @@ export async function POST(request: Request) {
   const optedIn = await contacts.topics.update({ email, topics })
   if (optedIn.error) return failed('opt in', optedIn.error)
   const added = await contacts.segments.add({ email, segmentId })
-  return added.error ? failed('add', added.error) : reply(200, { ok: true })
+  return added.error ? failed('add', added.error) : sendFreebies()
 }
 
 function failed(action: string, error: unknown) {

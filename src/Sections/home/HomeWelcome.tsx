@@ -47,7 +47,7 @@ export default function HomeWelcome({ preview }: { preview: boolean }) {
       <p className={`${styles.after} mt-3.5 max-w-[420px] text-lg leading-[1.6] text-[#a8a8a8] text-balance`} style={step(0)}>
         {preview
           ? 'This is a test copy of the page, so nothing was saved or sent.'
-          : 'I’ll see you in the next letter.'}
+          : 'The freebies are on their way to your inbox. Can’t see them? Check spam or promotions.'}
       </p>
 
       <section className="mt-10 w-full max-w-[440px]">

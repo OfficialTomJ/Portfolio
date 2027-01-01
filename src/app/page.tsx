@@ -6,7 +6,7 @@ import SkipIntro from '../Sections/home/SkipIntro'
 import styles from '../Sections/home/home.module.css'
 import { SITE_NAME } from '../lib/seo'
 
-const description = 'I trade markets and build things I wish existed. Follow along with a short letter every two weeks.'
+const description = 'I trade markets and build things I wish existed. Follow along with the occasional letter.'
 const image = { url: '/og-home.png', width: 1200, height: 630, alt: 'Hey, I’m Tom. I trade markets and build things I wish existed.' }
 
 export const metadata: Metadata = {

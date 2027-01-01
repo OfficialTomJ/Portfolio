@@ -57,7 +57,6 @@
 .clip {
   scale: 1.1;
   translate: 0 var(--drift, 0%);
-  filter: grayscale(1) brightness(0.8);
 }
 
 .join {

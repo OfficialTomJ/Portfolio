@@ -51,7 +51,7 @@ export default function DeskClip() {
         ref={video}
         className={`${styles.clip} size-full object-cover`}
         poster="/home-clip.jpg"
-        aria-label="Tom at his desk, looking at charts on two wide monitors"
+        aria-label="Tom at his desk at night, reading charts, taking notes and drinking coffee"
         preload="none"
         muted
         loop

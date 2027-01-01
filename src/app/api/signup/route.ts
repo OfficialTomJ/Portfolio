@@ -1,6 +1,6 @@
 import { Resend } from 'resend'
 import { isEmail } from '../../../lib/email'
-import { SMALL_PRINT } from '../../../lib/letters'
+import { CONSENT } from '../../../lib/letters'
 
 /**
  * Homepage signup. Off until SIGNUP_ENABLED is "true" and all three Resend values are set.
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   // What they agreed to, when, and where they came from.
   const properties = {
     letters_joined_at: new Date().toISOString(),
-    letters_consent: SMALL_PRINT,
+    letters_consent: CONSENT,
     letters_source: typeof body.source === 'string' && body.source ? body.source.slice(0, 60) : 'direct',
   }
 

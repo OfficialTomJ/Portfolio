@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent, type PointerEvent, type ReactNode } from 'react'
 import { isEmail } from '../../lib/email'
-import { SMALL_PRINT } from '../../lib/letters'
+import { PROMISE, SMALL_PRINT } from '../../lib/letters'
 import DeskClip from './DeskClip'
 import HomeWelcome from './HomeWelcome'
 import styles from './home.module.css'
@@ -60,10 +60,10 @@ export default function HomeSignup({ intro }: { intro: ReactNode }) {
       >
         <div className="px-5 pt-5 pb-[18px] sm:px-6 sm:pt-6">
           <h2 id="letters" className="text-[22px] font-semibold leading-tight tracking-[-0.02em]">
-            Follow along by email.
+            Let’s stay in touch.
           </h2>
           <p className="mt-1.5 text-base leading-normal text-[#a8a8a8] text-pretty">
-            The thoughts I don’t post, on how I build and trade. Never spam.
+            {PROMISE}
           </p>
         </div>
 

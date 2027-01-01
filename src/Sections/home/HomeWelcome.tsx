@@ -42,7 +42,7 @@ export default function HomeWelcome({ preview }: { preview: boolean }) {
         tabIndex={-1}
         className="mt-5 flex flex-col font-semibold text-[clamp(38px,10vw,60px)] leading-[1.1] tracking-[-0.045em] outline-none"
       >
-        <Lines lines={['You’re in.']} start="0.15s" />
+        <Lines lines={['You’re in.']} start={0.1} />
       </h1>
       <p className={`${styles.after} mt-3.5 max-w-[420px] text-lg leading-[1.6] text-[#a8a8a8] text-balance`} style={step(0)}>
         {preview

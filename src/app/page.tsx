@@ -22,7 +22,7 @@ export default function Home() {
       <main className="flex w-full flex-col items-center">
         <HomeSignup intro={<HomeIntro />} />
       </main>
-      <footer className={`${styles.footer} mt-[clamp(28px,4vw,48px)] flex gap-6 pb-7 text-sm text-[#8f8f8f]`}>
+      <footer className={`${styles.rest} mt-[clamp(28px,4vw,48px)] flex gap-6 pb-7 text-sm text-[#8f8f8f]`}>
         <Link href="/portfolio" className="inline-flex min-h-11 items-center hover:text-white">My work</Link>
         <a href="https://mentor.thomas-johnston.com/privacy" className="inline-flex min-h-11 items-center hover:text-white">Privacy</a>
       </footer>

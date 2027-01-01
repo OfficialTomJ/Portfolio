@@ -56,13 +56,13 @@ export default function HomeSignup({ intro }: { intro: ReactNode }) {
       {intro}
       <section
         aria-labelledby="letters"
-        className={`${styles.card} mt-[clamp(38px,4vw,52px)] w-full max-w-[460px] overflow-hidden rounded-[20px] border border-[#262626] bg-[#111] text-left`}
+        className={`${styles.rest} mt-[clamp(38px,4vw,52px)] w-full max-w-[460px] overflow-hidden rounded-[20px] border border-[#262626] bg-[#111] text-left`}
       >
         <div className="px-5 pt-5 pb-[18px] sm:px-6 sm:pt-6">
-          <h2 id="letters" className={`${styles.heading} text-[22px] font-semibold leading-tight tracking-[-0.02em]`}>
+          <h2 id="letters" className="text-[22px] font-semibold leading-tight tracking-[-0.02em]">
             Follow along by email.
           </h2>
-          <p className={`${styles.subheading} mt-1.5 text-base leading-normal text-[#a8a8a8] text-pretty`}>
+          <p className="mt-1.5 text-base leading-normal text-[#a8a8a8] text-pretty">
             A short letter every two weeks on how I build and trade. Never spam.
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function HomeSignup({ intro }: { intro: ReactNode }) {
         <DeskClip />
 
         <div className="p-5 sm:p-6">
-          <form onSubmit={submit} noValidate className={`${styles.form} relative flex gap-2 max-sm:flex-col`}>
+          <form onSubmit={submit} noValidate className="relative flex gap-2 max-sm:flex-col">
             <input
               ref={input}
               type="email"
@@ -109,7 +109,7 @@ export default function HomeSignup({ intro }: { intro: ReactNode }) {
             )}
           </div>
 
-          <p className={`${styles.smallPrint} mt-3.5 text-[13px] leading-normal text-[#9b9b9b] text-pretty`}>{SMALL_PRINT}</p>
+          <p className="mt-3.5 text-[13px] leading-normal text-[#9b9b9b] text-pretty">{SMALL_PRINT}</p>
         </div>
       </section>
     </>

@@ -1,27 +1,20 @@
-import { Fragment, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import styles from './home.module.css'
 
-export const step = (i: number, start?: string) => ({ '--i': i, ...(start && { '--start': start }) }) as CSSProperties
+export const step = (i: number) => ({ '--i': i }) as CSSProperties
 
-/** Headline lines that rise into place one after another. */
-export function Lines({ lines, start }: { lines: string[]; start?: string }) {
-  return lines.map((line, i) => (
-    <Fragment key={line}>
-      {i > 0 && ' '}
-      <span className={styles.line}>
-        <span className={styles.lineInner} style={step(i, start)}>{line}</span>
-      </span>
-    </Fragment>
-  ))
-}
-
-/** Text that comes into focus word by word. A link moves as one word. */
-export function Words({ children }: { children: ReactNode[] }) {
-  const words = children.flatMap((part) => (typeof part === 'string' ? part.split(' ').filter(Boolean) : [part]))
-  return words.map((word, i) => (
-    <Fragment key={i}>
-      {i > 0 && ' '}
-      <span className={styles.word} style={step(i)}>{word}</span>
-    </Fragment>
-  ))
+/** Headline lines that start grey and turn white as a light crosses them, one after another. */
+export function Lines({ lines, start = 0.2 }: { lines: string[]; start?: number }) {
+  let at = start
+  return lines.map((line, i) => {
+    const time = 0.35 + line.length * 0.02
+    const style = { '--at': `${at.toFixed(2)}s`, '--time': `${time.toFixed(2)}s` } as CSSProperties
+    at += time * 0.76 // the next line starts before this one ends
+    return (
+      <Fragment key={line}>
+        {i > 0 && ' '}
+        <span className={styles.line} style={style}>{line}</span>
+      </Fragment>
+    )
+  })
 }

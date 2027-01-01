@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import HomeIntro from '../Sections/home/HomeIntro'
 import HomeSignup from '../Sections/home/HomeSignup'
+import SkipIntro from '../Sections/home/SkipIntro'
 import styles from '../Sections/home/home.module.css'
 import { SITE_NAME } from '../lib/seo'
 
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className={`${styles.page} flex min-h-svh flex-col items-center bg-black px-5 pt-[clamp(28px,6vw,80px)] text-center text-[#f7f7f7]`}>
+      <SkipIntro />
       <main className="flex w-full flex-col items-center">
         <HomeSignup intro={<HomeIntro />} />
       </main>

@@ -4,7 +4,11 @@ const nextConfig = {
   images: { qualities: [75, 100] },
   async redirects() {
     return [
-      { source: "/", destination: "/portfolio", permanent: true },
+      // The homepage replaced the old link-in-bio page.
+      { source: "/links", destination: "/", permanent: false },
+      // Short links for the bios. The source is saved with each signup.
+      { source: "/ig", destination: "/?utm_source=instagram", permanent: false },
+      { source: "/tt", destination: "/?utm_source=tiktok", permanent: false },
       { source: "/chronicles", destination: "https://thomasjohnston.substack.com/", permanent: true },
       { source: "/substack", destination: "https://thomasjohnston.substack.com/", permanent: true },
       { source: "/discord", destination: "https://discord.gg/8tK967YJ6y", permanent: true },

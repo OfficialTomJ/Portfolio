@@ -40,4 +40,4 @@ Each signup saves `letters_joined_at`, `letters_consent` and `letters_source` on
 
 After saving someone, the form sends Resend the event `freebies.requested`. An automation in Resend picks it up and sends the freebies email, once per person. Turn that automation on before `SIGNUP_ENABLED`, or people are promised an email that never comes.
 
-`emails/freebies.html` is the source of the email. To change it, edit the file, then update and publish the template in Resend. Its pictures are in `public/email`, so they only load once this site is live. The video link is the `/breakdown` redirect in `next.config.js`.
+`emails/freebies.html` is the source of the email. To change it, edit the file, then update and publish the template in Resend. Its pictures are uploaded to Resend; the originals are in `public/email`. The video link is the `/breakdown` redirect in `next.config.js`.
